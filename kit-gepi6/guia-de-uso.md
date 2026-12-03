@@ -26,3 +26,11 @@ No deformar, no rotar, no añadir sombras ni degradados, no cambiar el color, no
 
 ## Pendientes
 Búsqueda de marca registrada profesional; los textos son contornos construidos a mano (no es una fuente).
+
+## Variante reforzada (tamaños de navbar)
+- `svg/gepi-horizontal-reforzado*.svg` (color, `-black`, `-white`, `-mono-141413`): el logo horizontal completo con +0.5u de trazo en SOFTWARE. Geometría idéntica al maestro.
+- Usar entre ~56 y ~110 px de alto (headers, pies). Por debajo, SOFTWARE no se lee: usar solo el isotipo. Por encima (portadas, impresos), usar el maestro sin reforzar.
+- Sin PNG todavía; exportar desde el SVG si hace falta.
+
+## Favicon
+`web/favicon.svg` es el isotipo original en #141413 con la G en espacio negativo (igual a `svg/gepi-simbolo-favicon.svg`). Sobre pestañas oscuras el fondo se ve a través de la G; si hace falta, usar `svg/gepi-simbolo-white.svg`.
