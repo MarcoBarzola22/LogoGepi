@@ -31,6 +31,19 @@ function svg(v, W, H, logoW, ink, bg, d = V[v].d) {
     `<g transform="translate(${(W - logoW) / 2} ${(H - h * s) / 2}) scale(${s}) translate(${-x} ${-y})" fill="${ink}" color="${ink}">${d}</g></svg>`;
 }
 
+// Portada personal: diseñada en 1584x396 y exportada a 2x (LinkedIn recomprime).
+// El bloque va a la derecha porque la foto de perfil tapa la esquina inferior izquierda.
+function portadaPersonal(ink, bg) {
+  const [x, y, w] = V.software.box, lw = 430, s = lw / w, h = V.software.box[3] * s;
+  const lineas = ['Software a medida', 'para PyMEs', 'e industrias.'];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="3168" height="792" viewBox="0 0 1584 396">` +
+    `<rect width="1584" height="396" fill="${bg}"/>` +
+    `<g transform="translate(500 ${243 - h / 2}) scale(${s}) translate(${-x} ${-y})" fill="${ink}" color="${ink}">${reforzado}</g>` +
+    `<rect x="966" y="148" width="2" height="190" fill="${ink}" opacity=".25"/>` +
+    `<g fill="${ink}" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="600">` +
+    lineas.map((t, i) => `<text x="1010" y="${198 + i * 59}">${t}</text>`).join('') + `</g></svg>`;
+}
+
 const tmp = mkdtempSync(join(tmpdir(), 'gepi-'));
 function png(out, W, H, markup) {
   const html = join(tmp, 'p.html'), file = resolve(dir, out);
@@ -52,11 +65,11 @@ for (const [tema, [ink, bg]] of Object.entries(TEMAS)) {
   // Portadas: [ancho, alto, ancho del logo]
   for (const [red, [W, H, lw]] of Object.entries({
     'linkedin-empresa': [2256, 382, 600],
-    'linkedin-personal': [1584, 396, 500],
     'x-twitter': [1500, 500, 560],
     'facebook': [1640, 624, 680],
     'youtube': [2560, 1440, 1000], // zona segura central: 1546x423
   })) png(`portadas/${red}-${tema}.png`, W, H, svg('software', W, H, lw, ink, bg));
+  png(`portadas/linkedin-personal-${tema}.png`, 3168, 792, portadaPersonal(ink, bg));
 }
 // Logos sueltos, fondo transparente, para posteos / historias / marca de agua
 for (const [color, ink] of [['negro', TINTA], ['blanco', BLANCO]])

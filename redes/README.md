@@ -9,3 +9,6 @@
 `vista-previa.html`: abrir en el navegador para comparar los avatares recortados en círculo.
 
 Regenerar (requiere Node y Chrome): `node generar.mjs`
+
+
+`portadas/linkedin-personal-*`: 3168×792 (2x), con logo + descripción corrida a la derecha porque la foto de perfil tapa la esquina inferior izquierda. El texto se edita en `lineas`, dentro de `generar.mjs`.
